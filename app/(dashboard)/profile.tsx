@@ -1,12 +1,14 @@
-import { View, Text } from "react-native"
-import React from "react"
+import React, { useContext } from "react";
+import { View, Text, Button } from "react-native";
+import { AuthContext } from "../../context/AuthContext";
 
-const ProfileScreen = () => {
+export default function ProfileScreen() {
+  const { user, signOut } = useContext(AuthContext);
+
   return (
-    <View className="flex-1 w-full justify-center align-items-center">
-      <Text className="text-center text-4xl">Profile screen</Text>
+    <View>
+      <Text>Email: {user?.email}</Text>
+      <Button title="Logout" onPress={signOut} />
     </View>
-  )
+  );
 }
-
-export default ProfileScreen

@@ -4,71 +4,75 @@ import {
   Pressable,
   TextInput,
   TouchableOpacity,
-  Alert,
-  ActivityIndicator
-} from "react-native"
-import React, { useState } from "react"
-import { useRouter } from "expo-router"
-import { login, register } from "@/services/authService"
-
+  ActivityIndicator,
+} from "react-native";
+import React from "react";
+import { useRouter } from "expo-router";
+import { login, register } from "@/services/authService";
 const Login = () => {
-  const router = useRouter()
-  const [email, setEmail] = useState<string>("")
-  const [password, setPassword] = useState<string>("")
-  const [isLoading, setIsLoading] = useState<boolean>(false)
-
-  const handleLogin = async () => {
-    // if(email)
-    // password
-    if (isLoading) return
-
-    setIsLoading(true)
-    await login(email, password)
-      .then((res) => {
-        router.push("/home")
-      })
-      .catch((err) => {
-        Alert.alert("Login failed", "Somthing went wrong")
-        console.error(err)
-      })
-      .finally(() => {
-        setIsLoading(false)
-      })
-  }
-
+  const router = useRouter();
+  const [email, setEmail] = React.useState<string>("");
+  const [password, setPassword] = React.useState<string>("");
+  const [isLoading, setIsLoading] = React.useState<boolean>(false);
+  const handleLogin = async() => {
+      // Handle login logic here
+      if (!email || !password) {
+        alert("Please fill in all fields");
+        return;
+      }
+  
+      setIsLoading(true);
+      await login(email, password)
+        .then((res) => {
+          router.replace("/home");
+        })
+        .catch((err) => {
+          alert("Login Failed");
+          console.error("Login Error:", err);
+        })
+        .finally(() => {
+          setIsLoading(false);
+        });
+    }
   return (
-    <View className="flex-1 w-full justify-center align-items-center p-4">
-      <Text className="text-4xl text-center mb-2">Login</Text>
+    <View className="flex-1 w-full justify-center align-items-center">
+      <Text className="text-4xl text-center">Login</Text>
+      <Text className="text-lg text-center">Sign in to your account</Text>
+
       <TextInput
         placeholder="Email"
         value={email}
         onChangeText={setEmail}
-        className="bg-surface border border-gray-300 rounded px-4 py-3 mb-4 text-gray-900"
+        className="p-4 border border-gray-300 rounded-lg"
       />
       <TextInput
         placeholder="Password"
         value={password}
         onChangeText={setPassword}
         secureTextEntry
-        className="bg-surface border border-gray-300 rounded px-4 py-3 mb-4 text-gray-900"
+        className="p-4 border border-gray-300 rounded-lg mt-4"
       />
+  
       <TouchableOpacity
+        className="bg-blue-500 p-4 rounded-lg shadow-lg mt-4"
         onPress={handleLogin}
-        className="bg-blue-600 p-4 rounded mt-2"
       >
         {isLoading ? (
-          <ActivityIndicator color="#fff" size="large" />
+          <ActivityIndicator size="small" color="#ffffff" />
         ) : (
-          <Text className="text-center text-2xl">Login</Text>
+          <Text className="text-lg text-center text-white">Login</Text>
         )}
       </TouchableOpacity>
-      <Pressable className="px-6 py-3" onPress={() => router.push("/register")}>
-        <Text className="text-xl text-center text-blue-500">
-          Don't have an account? Register
-        </Text>
+
+      <Text className="text-center mt-4">Don't have an account?</Text>
+      <Pressable
+        className="bg-green-500 p-4 rounded-lg shadow-lg"
+        onPress={() => router.push("/register")}
+      >
+        <Text className="text-2xl text-white text-center">Go to Register</Text>
       </Pressable>
     </View>
-  )
-}
+  );
+};
 
-export default Login
+export default Login;

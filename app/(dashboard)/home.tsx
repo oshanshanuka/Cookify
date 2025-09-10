@@ -1,12 +1,27 @@
-import { View, Text } from "react-native"
-import React from "react"
+import React, { useContext, useEffect, useState } from "react";
+import { View, Text, FlatList } from "react-native";
+import { AuthContext } from "../../context/AuthContext";
+import { getMeals, fetchMockRecipes } from "../../services/mealService";
+import MealCard from "../../components/MealCard";
 
-const HomeScreen = () => {
+export default function HomeScreen() {
+  const { user } = useContext(AuthContext);
+  const [meals, setMeals] = useState<{ id: string }[]>([]);
+
+  useEffect(() => {
+    if (user) {
+      getMeals(user.uid).then(setMeals);
+    }
+  }, [user]);
+
   return (
-    <View className="flex-1 w-full justify-center align-items-center">
-      <Text className="text-center text-4xl">Home screen</Text>
+    <View>
+      <Text>Welcome to MealMate!</Text>
+      <FlatList
+        data={meals}
+        renderItem={({ item }) => <MealCard meal={item} />}
+        keyExtractor={(item) => item.id}
+      />
     </View>
-  )
+  );
 }
-
-export default HomeScreen
