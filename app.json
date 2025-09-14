@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "amd-day-01",
-    "slug": "amd-day-01",
+    "name": "Cookify",
+    "slug": "cookify",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
-    "scheme": "amdday01",
+    "icon": "./assets/images/Cookify.png",
+    "scheme": "cookify",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
