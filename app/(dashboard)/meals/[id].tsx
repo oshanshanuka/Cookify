@@ -6,24 +6,27 @@ import {
   TouchableOpacity,
   Alert,
   Image,
+  ScrollView,
 } from "react-native";
 import * as ImagePicker from "expo-image-picker";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { createMeal, getMealById, updateMeal } from "@/services/mealService";
 import { Meal } from "@/types/meal";
 import { useLoader } from "@/context/LoaderContext";
-import { useAuth } from "@/context/AuthContext"; // Import your auth context
+import { useAuth } from "@/context/AuthContext";
+import { MaterialIcons } from "@expo/vector-icons"; // ✅ Import icons
+
 const MealFormScreen = () => {
   const { id } = useLocalSearchParams<{ id?: string }>();
   const isNew = !id || id === "new";
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
-  const [image, setImage] = useState(""); // image URI
+  const [image, setImage] = useState("");
   const router = useRouter();
   const { hideLoader, showLoader } = useLoader();
   const [uploading, setUploading] = useState(false);
-  const { user } = useAuth(); // Get user from auth context
-  const currentUserId = user?.uid; // Adjust based on your auth context structure
+  const { user } = useAuth();
+  const currentUserId = user?.uid;
 
   useEffect(() => {
     const load = async () => {
@@ -44,7 +47,6 @@ const MealFormScreen = () => {
     load();
   }, [id]);
 
-  // Image picker handler
   const pickImage = async () => {
     const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (!permission.granted) {
@@ -52,14 +54,14 @@ const MealFormScreen = () => {
       return;
     }
     const result = await ImagePicker.launchImageLibraryAsync({
-      mediaTypes: ImagePicker.MediaTypeOptions.Images, // Use enum value as per expo-image-picker docs
+      mediaTypes: ImagePicker.MediaTypeOptions.Images,
       quality: 1,
     });
-    if (!result.canceled && result.assets && result.assets.length > 0) {
+    if (!result.canceled && result.assets?.length > 0) {
       setImage(result.assets[0].uri);
     }
   };
-  // Cloudinary upload
+
   const uploadImageAsync = async (uri: string) => {
     if (!uri) return "";
     setUploading(true);
@@ -70,7 +72,7 @@ const MealFormScreen = () => {
         type: "image/jpeg",
         name: "upload.jpg",
       } as any);
-      data.append("upload_preset", "my_preset"); // Replace with your preset
+      data.append("upload_preset", "my_preset");
 
       const res = await fetch(
         "https://api.cloudinary.com/v1_1/dfwzzxgja/image/upload",
@@ -101,24 +103,23 @@ const MealFormScreen = () => {
     try {
       showLoader();
       let imageUrl = image ?? "";
-      // If image is a local URI, upload it
       if (imageUrl && imageUrl.startsWith("file://")) {
         imageUrl = await uploadImageAsync(imageUrl);
       }
-const mealData = { 
-  title,
-  description,
-  image: imageUrl,
-  name: title, // or another value
-  userId: currentUserId ?? "", // get from auth context
-  favorite: false, // or your logic
-  date: new Date().toISOString() // Add current date in ISO format
-};
-if (isNew) {
-  await createMeal(mealData);
-} else {
-  await updateMeal(id, mealData);
-}
+      const mealData = {
+        title,
+        description,
+        image: imageUrl,
+        name: title,
+        userId: currentUserId ?? "",
+        favorite: false,
+        date: new Date().toISOString(),
+      };
+      if (isNew) {
+        await createMeal(mealData);
+      } else {
+        await updateMeal(id, mealData);
+      }
       router.back();
     } catch (err) {
       console.error("Error saving meal : ", err);
@@ -127,75 +128,72 @@ if (isNew) {
       hideLoader();
     }
   };
+
   return (
-    <View style={{ flex: 1, width: "100%", padding: 20 }}>
-      <Text style={{ fontSize: 24, fontWeight: "bold" }}>
-        {isNew ? "Add Meal" : "Edit Meal"}
-      </Text>
+    <ScrollView
+      className="flex-1 bg-gray-50"
+      contentContainerStyle={{ padding: 20, paddingBottom: 40 }}
+    >
+      {/* Header with icon */}
+      <View className="flex-row items-center mb-6">
+        <MaterialIcons
+          name={isNew ? "add-circle-outline" : "edit"}
+          size={28}
+          color="#2563eb"
+          style={{ marginRight: 8 }}
+        />
+        <Text className="text-3xl font-bold text-blue-600">
+          {isNew ? "Add Meal" : "Edit Meal"}
+        </Text>
+      </View>
+
+      {/* Title input */}
       <TextInput
-        style={{
-          borderWidth: 1,
-          borderColor: "#ccc",
-          padding: 8,
-          marginVertical: 8,
-          borderRadius: 6,
-        }}
+        className="bg-white border border-gray-300 rounded-xl px-4 py-3 text-base mb-4 shadow-sm"
         placeholder="Meal title"
         value={title}
         onChangeText={setTitle}
       />
+
+      {/* Description input */}
       <TextInput
-        style={{
-          borderWidth: 1,
-          borderColor: "#ccc",
-          padding: 8,
-          marginVertical: 8,
-          borderRadius: 6,
-        }}
+        className="bg-white border border-gray-300 rounded-xl px-4 py-3 text-base mb-4 shadow-sm"
         placeholder="Meal description"
         value={description}
         onChangeText={setDescription}
+        multiline
       />
+
+      {/* Image Picker */}
       <TouchableOpacity
-        style={{
-          backgroundColor: "#fbbf24",
-          borderRadius: 6,
-          padding: 12,
-          marginVertical: 8,
-        }}
+        className="bg-yellow-400 rounded-xl py-3 mb-4 shadow-md"
         onPress={pickImage}
         disabled={uploading}
       >
-        <Text style={{ fontSize: 16, color: "#fff", textAlign: "center" }}>
+        <Text className="text-white font-semibold text-lg text-center">
           {image ? "Change Meal Image" : "Select Meal Image"}
         </Text>
       </TouchableOpacity>
+
       {image ? (
         <Image
           source={{ uri: image }}
-          style={{
-            width: "100%",
-            height: 180,
-            borderRadius: 8,
-            marginBottom: 8,
-          }}
+          className="w-full h-48 rounded-xl mb-4"
+          resizeMode="cover"
         />
       ) : null}
+
+      {/* Submit Button */}
       <TouchableOpacity
-        style={{
-          backgroundColor: "#3b82f6",
-          borderRadius: 6,
-          padding: 12,
-          marginVertical: 8,
-        }}
+        className="bg-blue-600 rounded-xl py-4 shadow-lg"
         onPress={handleSubmit}
         disabled={uploading}
       >
-        <Text style={{ fontSize: 18, color: "#fff", textAlign: "center" }}>
+        <Text className="text-white font-bold text-lg text-center">
           {uploading ? "Uploading..." : isNew ? "Add Meal" : "Update Meal"}
         </Text>
       </TouchableOpacity>
-    </View>
+    </ScrollView>
   );
 };
 

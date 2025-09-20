@@ -6,7 +6,6 @@ const api = axios.create({
 })
 
 api.interceptors.request.use(async (config) => {
-  // Add authorization token to headers if available
   const token = ""; // Get token from storage or context
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;

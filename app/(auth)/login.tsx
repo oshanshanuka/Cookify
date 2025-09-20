@@ -5,6 +5,7 @@ import {
   TextInput,
   TouchableOpacity,
   ActivityIndicator,
+  Alert,
 } from "react-native";
 import React from "react";
 import { useRouter } from "expo-router";
@@ -20,22 +21,20 @@ const Login = () => {
 
   const handleLogin = async () => {
     if (!email || !password) {
-      alert("Please fill in all fields");
+      Alert.alert("Error", "Please fill in all fields");
       return;
     }
 
     setIsLoading(true);
-    await login(email, password)
-      .then(() => {
-        router.replace("/home");
-      })
-      .catch((err) => {
-        alert("Login Failed");
-        console.error("Login Error:", err);
-      })
-      .finally(() => {
-        setIsLoading(false);
-      });
+    try {
+      await login(email, password);
+      router.replace("/home");
+    } catch (err) {
+      Alert.alert("Login Failed", "Please check your credentials and try again");
+      console.error("Login Error:", err);
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -57,6 +56,7 @@ const Login = () => {
             value={email}
             onChangeText={setEmail}
             keyboardType="email-address"
+            autoCapitalize="none"
             className="flex-1 ml-2 text-gray-800"
           />
         </View>
@@ -88,6 +88,7 @@ const Login = () => {
       <TouchableOpacity
         className="bg-blue-500 rounded-xl py-4 items-center shadow-md"
         onPress={handleLogin}
+        disabled={isLoading}
       >
         {isLoading ? (
           <ActivityIndicator size="small" color="#fff" />
@@ -102,6 +103,13 @@ const Login = () => {
         <Pressable onPress={() => router.push("/register")}>
           <Text className="text-blue-500 font-semibold">Sign Up</Text>
         </Pressable>
+      </View>
+
+      {/* Footer */}
+      <View className="mt-10 items-center">
+        <Text className="text-xs text-gray-400 text-center">
+          By continuing, you agree to our Terms of Service and Privacy Policy
+        </Text>
       </View>
     </View>
   );
