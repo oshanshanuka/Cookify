@@ -8,6 +8,7 @@ import {
   FlatList,
   Modal,
   RefreshControl,
+  ActivityIndicator,
 } from "react-native";
 import { MaterialIcons } from "@expo/vector-icons";
 import { useAuth } from "../../context/AuthContext";
@@ -37,19 +38,17 @@ export default function PlanScreen() {
     "breakfast" | "lunch" | "dinner" | "teatime"
   >("breakfast");
 
-  // New theme colors (blue)
   const colors = {
-    primary: "#3B82F6", // Blue
-    background: "#F3F4F6", // Light gray
+    primary: "#3B82F6",
+    background: "#F3F4F6",
     card: "#FFFFFF",
-    text: "#1F2937", // Dark gray
+    text: "#1F2937",
     textSecondary: "#6B7280",
     border: "#E5E7EB",
   };
 
   const loadData = async () => {
     if (!user) return;
-
     try {
       setLoading(true);
       const [meals, planned] = await Promise.all([
@@ -58,7 +57,7 @@ export default function PlanScreen() {
       ]);
       setAvailableMeals(meals);
       setPlannedMeals(planned);
-    } catch (error) {
+    } catch {
       Alert.alert("Error", "Unable to load your meal planner.");
     } finally {
       setLoading(false);
@@ -136,11 +135,6 @@ export default function PlanScreen() {
     return week;
   };
 
-  const getMealsForDate = (date: string) =>
-    plannedMeals.filter(
-      (meal) => meal.plannedDate && meal.plannedDate.startsWith(date)
-    );
-
   const getMealsForDateAndType = (date: string, mealType: string) =>
     plannedMeals.filter(
       (meal) =>
@@ -149,7 +143,6 @@ export default function PlanScreen() {
         meal.mealType === mealType
     );
 
-  // Changed meal types (Snack → Tea Time)
   const mealTypes = [
     { key: "breakfast", name: "Breakfast", icon: "free-breakfast" },
     { key: "lunch", name: "Lunch", icon: "lunch-dining" },
@@ -158,74 +151,48 @@ export default function PlanScreen() {
   ];
 
   const WeekCalendar = () => (
-    <View style={{ marginBottom: 20 }}>
-      <Text
-        style={{
-          fontSize: 20,
-          fontWeight: "bold",
-          color: colors.text,
-          marginBottom: 16,
-          paddingHorizontal: 16,
-        }}
-      >
-        Weekly Planner
-      </Text>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-        <View style={{ flexDirection: "row", paddingLeft: 16 }}>
-          {getWeekDates().map((day) => (
-            <TouchableOpacity
-              key={day.date}
-              onPress={() => setSelectedDate(day.date)}
-              style={{
-                backgroundColor:
-                  day.date === selectedDate ? colors.primary : colors.card,
-                borderRadius: 16,
-                padding: 16,
-                marginRight: 12,
-                minWidth: 80,
-                alignItems: "center",
-                borderWidth: day.isToday ? 2 : 0,
-                borderColor: colors.primary + "50",
-              }}
-            >
-              <Text
-                style={{
-                  color: day.date === selectedDate ? "white" : colors.text,
-                  fontSize: 12,
-                  fontWeight: "600",
-                  marginBottom: 4,
-                }}
-              >
-                {day.dayName}
-              </Text>
-              <Text
-                style={{
-                  color: day.date === selectedDate ? "white" : colors.text,
-                  fontSize: 18,
-                  fontWeight: "bold",
-                }}
-              >
-                {day.dayNumber}
-              </Text>
-              <View
-                style={{
-                  width: 6,
-                  height: 6,
-                  borderRadius: 3,
-                  backgroundColor:
-                    getMealsForDate(day.date).length > 0
-                      ? day.date === selectedDate
-                        ? "white"
-                        : colors.primary
-                      : "transparent",
-                  marginTop: 4,
-                }}
-              />
-            </TouchableOpacity>
-          ))}
-        </View>
-      </ScrollView>
-    </View>
+    <ScrollView
+      horizontal
+      showsHorizontalScrollIndicator={false}
+      style={{ marginVertical: 16, paddingLeft: 16 }}
+    >
+      {getWeekDates().map((day) => (
+        <TouchableOpacity
+          key={day.date}
+          onPress={() => setSelectedDate(day.date)}
+          style={{
+            backgroundColor:
+              day.date === selectedDate ? colors.primary : colors.card,
+            borderRadius: 16,
+            paddingVertical: 12,
+            paddingHorizontal: 16,
+            marginRight: 12,
+            alignItems: "center",
+            elevation: 2,
+          }}
+        >
+          <Text
+            style={{
+              color: day.date === selectedDate ? "white" : colors.text,
+              fontWeight: "600",
+              fontSize: 12,
+              marginBottom: 4,
+            }}
+          >
+            {day.dayName}
+          </Text>
+          <Text
+            style={{
+              color: day.date === selectedDate ? "white" : colors.text,
+              fontWeight: "bold",
+              fontSize: 18,
+            }}
+          >
+            {day.dayNumber}
+          </Text>
+        </TouchableOpacity>
+      ))}
+    </ScrollView>
   );
 
   const MealPlanSection = ({ mealType, icon, name }: any) => {
@@ -235,18 +202,23 @@ export default function PlanScreen() {
       <View
         style={{
           backgroundColor: colors.card,
-          marginHorizontal: 16,
-          marginBottom: 16,
-          borderRadius: 16,
+          borderRadius: 20,
           padding: 16,
+          marginHorizontal: 16,
+          marginBottom: 20,
+          shadowColor: "#000",
+          shadowOpacity: 0.05,
+          shadowRadius: 4,
+          elevation: 3,
         }}
       >
+        {/* Section Header */}
         <View
           style={{
             flexDirection: "row",
             justifyContent: "space-between",
-            alignItems: "center",
             marginBottom: 12,
+            alignItems: "center",
           }}
         >
           <View style={{ flexDirection: "row", alignItems: "center" }}>
@@ -269,7 +241,7 @@ export default function PlanScreen() {
             }}
             style={{
               backgroundColor: colors.primary,
-              borderRadius: 20,
+              borderRadius: 50,
               padding: 8,
             }}
           >
@@ -277,6 +249,7 @@ export default function PlanScreen() {
           </TouchableOpacity>
         </View>
 
+        {/* Meals */}
         {mealsForType.length > 0 ? (
           <ScrollView horizontal showsHorizontalScrollIndicator={false}>
             {mealsForType.map((meal) => (
@@ -312,7 +285,7 @@ export default function PlanScreen() {
                 textAlign: "center",
               }}
             >
-              No {name.toLowerCase()} planned for today
+              No {name.toLowerCase()} planned
             </Text>
           </View>
         )}
@@ -334,11 +307,7 @@ export default function PlanScreen() {
           }}
         >
           <Text
-            style={{
-              fontSize: 20,
-              fontWeight: "bold",
-              color: colors.text,
-            }}
+            style={{ fontSize: 20, fontWeight: "bold", color: colors.text }}
           >
             Pick a Meal
           </Text>
@@ -397,6 +366,7 @@ export default function PlanScreen() {
                 paddingHorizontal: 24,
                 paddingVertical: 12,
                 borderRadius: 24,
+                marginTop: 12,
               }}
             >
               <Text style={{ color: "white", fontWeight: "600" }}>
@@ -419,7 +389,7 @@ export default function PlanScreen() {
           alignItems: "center",
         }}
       >
-        <MaterialIcons name="calendar-today" size={48} color={colors.primary} />
+        <ActivityIndicator size="large" color={colors.primary} />
         <Text style={{ color: colors.text, marginTop: 16 }}>
           Loading your planner...
         </Text>
@@ -435,19 +405,13 @@ export default function PlanScreen() {
         }
       >
         {/* Header */}
-        <View
-          style={{
-            paddingHorizontal: 16,
-            paddingTop: 24,
-            paddingBottom: 16,
-          }}
-        >
+        <View style={{ paddingHorizontal: 16, paddingVertical: 24 }}>
           <Text
             style={{
               fontSize: 28,
               fontWeight: "bold",
               color: colors.text,
-              marginBottom: 8,
+              marginBottom: 6,
             }}
           >
             Weekly Planner
@@ -457,67 +421,73 @@ export default function PlanScreen() {
           </Text>
         </View>
 
+        {/* Calendar */}
         <WeekCalendar />
 
         {/* Quick Actions */}
         <View
           style={{
             flexDirection: "row",
-            paddingHorizontal: 16,
+            justifyContent: "space-between",
+            marginHorizontal: 16,
             marginBottom: 24,
           }}
         >
           <TouchableOpacity
-            onPress={() => router.push("/(dashboard)/meals/new")}
+            onPress={() => router.push("/(dashboard)/meals")}
             style={{
+              flex: 1,
               backgroundColor: colors.primary,
               flexDirection: "row",
               alignItems: "center",
-              paddingHorizontal: 16,
-              paddingVertical: 12,
-              borderRadius: 24,
-              marginRight: 12,
+              justifyContent: "center",
+              paddingVertical: 14,
+              borderRadius: 16,
+              marginRight: 10,
             }}
           >
-            <MaterialIcons name="add" size={20} color="white" />
+            <MaterialIcons name="add" size={22} color="white" />
             <Text
               style={{
                 color: "white",
                 fontWeight: "600",
-                marginLeft: 8,
+                marginLeft: 6,
+                fontSize: 16,
               }}
             >
-              Create Meal
+              Find Your Meals
             </Text>
           </TouchableOpacity>
 
-          <TouchableOpacity
+          {/* <TouchableOpacity
             onPress={() => router.push("/(dashboard)/meals")}
             style={{
+              flex: 1,
               backgroundColor: colors.card,
               flexDirection: "row",
               alignItems: "center",
-              paddingHorizontal: 16,
-              paddingVertical: 12,
-              borderRadius: 24,
+              justifyContent: "center",
+              paddingVertical: 14,
+              borderRadius: 16,
               borderWidth: 1,
               borderColor: colors.border,
             }}
           >
-            <MaterialIcons name="restaurant" size={20} color={colors.primary} />
+            <MaterialIcons name="restaurant" size={22} color={colors.primary} />
             <Text
               style={{
                 color: colors.primary,
                 fontWeight: "600",
-                marginLeft: 8,
+                marginLeft: 6,
+                fontSize: 16,
               }}
             >
               Browse Meals
             </Text>
-          </TouchableOpacity>
+          </TouchableOpacity> */}
         </View>
 
-        {/* Meal Plan Sections */}
+        {/* Meal Sections */}
         {mealTypes.map((type) => (
           <MealPlanSection
             key={type.key}
