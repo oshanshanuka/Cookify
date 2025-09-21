@@ -54,9 +54,13 @@ const MealsScreen = () => {
   return (
     <View className="flex-1 bg-gray-50">
       {/* Header */}
-      <View className="bg-blue-500 py-6 px-5 shadow-md rounded-b-3xl">
-        <Text className="text-white text-2xl font-bold">🍽️ Your Meals</Text>
-        <Text className="text-blue-100 mt-1">Manage, edit & add meals easily</Text>
+      <View className="bg-white py-6 px-5 shadow-sm border-b border-gray-200 rounded-b-3xl">
+        <Text className="text-black text-3xl font-extrabold tracking-tight py-5">
+          🍽️ My Meals
+        </Text>
+        <Text className="text-gray-500 mt-1 text-base">
+          Track, edit & add your delicious meals
+        </Text>
       </View>
 
       {/* Meal List */}
@@ -68,7 +72,7 @@ const MealsScreen = () => {
           meals.map((meal) => (
             <View
               key={meal.id}
-              className="bg-white rounded-2xl shadow-md mb-5 p-4 relative"
+              className="bg-white rounded-2xl shadow-md mb-5 p-4 relative border border-gray-100"
             >
               <MealCard
                 meal={meal}
@@ -77,16 +81,16 @@ const MealsScreen = () => {
               />
               <Pressable
                 onPress={() => router.push(`/(dashboard)/meals/${meal.id}`)}
-                className="absolute top-3 right-4"
+                className="absolute top-3 right-4 bg-blue-50 px-3 py-1 rounded-full"
               >
-                <Text className="text-blue-600 font-semibold">Edit</Text>
+                <Text className="text-blue-600 font-semibold text-sm">Edit</Text>
               </Pressable>
             </View>
           ))
         ) : (
           <View className="items-center mt-20">
-            <MaterialIcons name="fastfood" size={50} color="#9ca3af" />
-            <Text className="text-gray-500 mt-2 text-lg">
+            <MaterialIcons name="fastfood" size={50} color="#cbd5e1" />
+            <Text className="text-gray-500 mt-3 text-lg font-medium">
               No meals added yet
             </Text>
           </View>
@@ -95,7 +99,7 @@ const MealsScreen = () => {
 
       {/* Floating Add Button */}
       <Pressable
-        className="absolute bottom-8 right-6 bg-blue-600 w-16 h-16 rounded-full shadow-lg items-center justify-center"
+        className="absolute bottom-8 right-6 bg-blue-600 w-16 h-16 rounded-full shadow-2xl items-center justify-center active:scale-95"
         onPress={() => router.push("/(dashboard)/meals/new")}
       >
         <MaterialIcons name="add" size={32} color="#fff" />

@@ -21,7 +21,7 @@ import {
 import { getUserProfile } from "../../services/userService";
 import { Meal } from "../../types/meal";
 
-export default function HomeScreen() {
+export default function SettingsScreen() {   // 👈 renamed HomeScreen → SettingsScreen
   const { user } = useAuth();
   const router = useRouter();
   const [userProfile, setUserProfile] = useState<any>(null);

@@ -56,7 +56,7 @@ export default function SettingsScreen() {
         style={{
           fontSize: 15,
           fontWeight: "700",
-          color: "#9CA3AF", 
+          color: "#9CA3AF",
           marginBottom: 12,
           paddingHorizontal: 20,
           textTransform: "uppercase",
@@ -103,7 +103,7 @@ export default function SettingsScreen() {
     >
       <View
         style={{
-          backgroundColor: "#3B82F6", 
+          backgroundColor: "#3B82F6",
           width: 40,
           height: 40,
           borderRadius: 20,
@@ -120,7 +120,7 @@ export default function SettingsScreen() {
           style={{
             fontSize: 16,
             fontWeight: "600",
-            color: "#111827", 
+            color: "#111827",
           }}
         >
           {title}
@@ -129,7 +129,7 @@ export default function SettingsScreen() {
           <Text
             style={{
               fontSize: 13,
-              color: "#6B7280", 
+              color: "#6B7280",
               marginTop: 2,
             }}
           >
@@ -144,11 +144,32 @@ export default function SettingsScreen() {
 
   return (
     <ScrollView style={{ flex: 1, backgroundColor: "#F9FAFB" }}>
-      {/* Header */}
+      {/* Header with Settings title top-left */}
+      <View
+        style={{
+          paddingTop: 50,
+          paddingBottom: 20,
+          paddingHorizontal: 20,
+          backgroundColor: "white",
+          borderBottomWidth: 1,
+          borderBottomColor: "#E5E7EB",
+        }}
+      >
+        <Text
+          style={{
+            fontSize: 28,
+            fontWeight: "800",
+            color: "#111827",
+          }}
+        >
+          Settings
+        </Text>
+      </View>
+
+      {/* Profile Section */}
       <View
         style={{
           padding: 20,
-          paddingTop: 32,
           alignItems: "center",
         }}
       >
@@ -222,7 +243,7 @@ export default function SettingsScreen() {
             <Switch
               value={notificationsEnabled}
               onValueChange={setNotificationsEnabled}
-              trackColor={{ false: "#D1D5DB", true: "#10B981" }}
+              trackColor={{ false: "#D1D5DB", true: "#3B82F6" }} // Blue when ON
               thumbColor="white"
             />
           }

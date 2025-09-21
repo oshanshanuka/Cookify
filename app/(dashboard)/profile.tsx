@@ -19,7 +19,7 @@ import {
 import * as ImagePicker from "expo-image-picker";
 
 export default function ProfileScreen() {
-  const { user, signOut } = useAuth();
+  const { user } = useAuth();
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [isEditing, setIsEditing] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -119,6 +119,11 @@ export default function ProfileScreen() {
 
   return (
     <ScrollView className="flex-1 p-5 bg-white">
+      {/* Header */}
+      <View className="mb-6">
+        <Text className="text-2xl font-bold text-gray-800 py-5">My Profile</Text>
+      </View>
+
       {/* Avatar */}
       <View className="items-center mb-6">
         <TouchableOpacity onPress={isEditing ? pickImage : undefined}>
@@ -204,40 +209,34 @@ export default function ProfileScreen() {
           <TouchableOpacity
             onPress={handleCancel}
             disabled={isSaving}
-            className="flex-1 bg-gray-300 p-4 rounded-lg mr-2"
+            className="flex-1 bg-gray-300 p-4 rounded-xl mr-2 shadow"
           >
             <Text className="text-center text-base">Cancel</Text>
           </TouchableOpacity>
           <TouchableOpacity
             onPress={handleSave}
             disabled={isSaving}
-            className="flex-1 bg-green-500 p-4 rounded-lg ml-2"
+            className="flex-1 bg-blue-500 p-4 rounded-xl ml-2 shadow"
           >
             {isSaving ? (
               <ActivityIndicator size="small" color="#fff" />
             ) : (
-              <Text className="text-center text-base text-white">Save</Text>
+              <Text className="text-center text-base text-white font-semibold">
+                Save
+              </Text>
             )}
           </TouchableOpacity>
         </View>
       ) : (
         <TouchableOpacity
           onPress={() => setIsEditing(true)}
-          className="bg-blue-500 p-4 rounded-lg mb-5"
+          className="bg-blue-500 p-4 rounded-xl mb-5 shadow"
         >
-          <Text className="text-center text-base text-white">
-             Edit Profile
+          <Text className="text-center text-base text-white font-semibold">
+            Edit Profile
           </Text>
         </TouchableOpacity>
       )}
-
-      {/* Logout */}
-      <TouchableOpacity
-        onPress={signOut}
-        className="bg-red-500 p-4 rounded-lg"
-      >
-        <Text className="text-center text-base text-white">Log Out</Text>
-      </TouchableOpacity>
     </ScrollView>
   );
 }

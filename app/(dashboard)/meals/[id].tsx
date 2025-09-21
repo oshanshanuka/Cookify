@@ -14,7 +14,7 @@ import { createMeal, getMealById, updateMeal } from "@/services/mealService";
 import { Meal } from "@/types/meal";
 import { useLoader } from "@/context/LoaderContext";
 import { useAuth } from "@/context/AuthContext";
-import { MaterialIcons } from "@expo/vector-icons"; // ✅ Import icons
+import { MaterialIcons } from "@expo/vector-icons";
 
 const MealFormScreen = () => {
   const { id } = useLocalSearchParams<{ id?: string }>();
@@ -131,34 +131,36 @@ const MealFormScreen = () => {
 
   return (
     <ScrollView
-      className="flex-1 bg-gray-50"
+      className="flex-1 bg-white"
       contentContainerStyle={{ padding: 20, paddingBottom: 40 }}
     >
-      {/* Header with icon */}
-      <View className="flex-row items-center mb-6">
+      {/* Header */}
+      <View className="flex-row items-center mb-8">
         <MaterialIcons
-          name={isNew ? "add-circle-outline" : "edit"}
-          size={28}
+          name={isNew ? "restaurant-menu" : "edit"}
+          size={30}
           color="#2563eb"
-          style={{ marginRight: 8 }}
+          style={{ marginRight: 10 }}
         />
-        <Text className="text-3xl font-bold text-blue-600">
-          {isNew ? "Add Meal" : "Edit Meal"}
+        <Text className="text-3xl font-extrabold text-gray-800">
+          {isNew ? "Add New Meal" : "Update Meal"}
         </Text>
       </View>
 
       {/* Title input */}
+      <Text className="text-gray-700 font-semibold mb-2">Meal Title</Text>
       <TextInput
-        className="bg-white border border-gray-300 rounded-xl px-4 py-3 text-base mb-4 shadow-sm"
-        placeholder="Meal title"
+        className="bg-gray-50 border border-gray-300 rounded-2xl px-4 py-3 text-base mb-5 shadow-sm"
+        placeholder="Enter meal title"
         value={title}
         onChangeText={setTitle}
       />
 
       {/* Description input */}
+      <Text className="text-gray-700 font-semibold mb-2">Meal Description</Text>
       <TextInput
-        className="bg-white border border-gray-300 rounded-xl px-4 py-3 text-base mb-4 shadow-sm"
-        placeholder="Meal description"
+        className="bg-gray-50 border border-gray-300 rounded-2xl px-4 py-3 text-base mb-5 shadow-sm"
+        placeholder="Write a short description..."
         value={description}
         onChangeText={setDescription}
         multiline
@@ -166,31 +168,32 @@ const MealFormScreen = () => {
 
       {/* Image Picker */}
       <TouchableOpacity
-        className="bg-yellow-400 rounded-xl py-3 mb-4 shadow-md"
+        className="bg-yellow-500 rounded-2xl py-4 mb-5 shadow-md flex-row justify-center items-center"
         onPress={pickImage}
         disabled={uploading}
       >
-        <Text className="text-white font-semibold text-lg text-center">
-          {image ? "Change Meal Image" : "Select Meal Image"}
+        <MaterialIcons name="photo-camera" size={22} color="#fff" />
+        <Text className="text-white font-semibold text-lg ml-2">
+          {image ? "Change Meal Image" : "Upload Meal Image"}
         </Text>
       </TouchableOpacity>
 
       {image ? (
         <Image
           source={{ uri: image }}
-          className="w-full h-48 rounded-xl mb-4"
+          className="w-full h-52 rounded-2xl mb-6 shadow-md"
           resizeMode="cover"
         />
       ) : null}
 
       {/* Submit Button */}
       <TouchableOpacity
-        className="bg-blue-600 rounded-xl py-4 shadow-lg"
+        className="bg-blue-600 rounded-2xl py-4 shadow-lg"
         onPress={handleSubmit}
         disabled={uploading}
       >
         <Text className="text-white font-bold text-lg text-center">
-          {uploading ? "Uploading..." : isNew ? "Add Meal" : "Update Meal"}
+          {uploading ? "Uploading..." : isNew ? "Add Meal 🍽️" : "Update Meal ✅"}
         </Text>
       </TouchableOpacity>
     </ScrollView>
