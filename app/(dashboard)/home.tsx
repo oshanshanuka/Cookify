@@ -284,7 +284,7 @@ export default function SettingsScreen() {   // 👈 renamed HomeScreen → Sett
           >
             <Ionicons name="add" size={20} color="white" />
             <Text className="text-white font-semibold ml-2">
-              Add Your First Meal
+              Add New Meal
             </Text>
           </TouchableOpacity>
         </View>
