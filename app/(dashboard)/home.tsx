@@ -171,7 +171,7 @@ export default function SettingsScreen() {   // 👈 renamed HomeScreen → Sett
       <View className="flex-row px-3 mt-6 mb-6">
         <StatCard icon="fast-food" value={recentMeals.length} label="Total Meals" />
         <StatCard icon="calendar" value={todaysMeals.length} label="Today's Plan" />
-        <StatCard icon="heart" value={favoriteMeals.length} label="Favorites" />
+        <StatCard icon="heart" value={favoriteMeals.length} label="Enjoyable Meals" />
       </View>
 
       {/* Quick Actions */}
@@ -198,7 +198,7 @@ export default function SettingsScreen() {   // 👈 renamed HomeScreen → Sett
           />
           <QuickActionCard
             icon="heart-outline"
-            title="Favorites"
+            title="Enjoyable Meals"
             subtitle="View your meals"
             onPress={() => router.push("/favourites")}
           />
