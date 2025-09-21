@@ -190,7 +190,7 @@ export default function SettingsScreen() {
         >
           {userProfile?.firstName && userProfile?.lastName
             ? `${userProfile.firstName} ${userProfile.lastName}`
-            : "Cookify User"}
+            : "Oshan"}
         </Text>
 
         <Text
