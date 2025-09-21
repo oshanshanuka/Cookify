@@ -1,9 +1,17 @@
 import React, { useState, useEffect } from "react";
-import { View, Text, TextInput, TouchableOpacity, Image, Alert, ScrollView, ActivityIndicator,} from "react-native";
+import {
+  View,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  Image,
+  Alert,
+  ScrollView,
+  ActivityIndicator,
+} from "react-native";
 import { useAuth } from "../../context/AuthContext";
 import {
   getUserProfile,
-  updateUserProfile,
   createOrUpdateUserProfile,
   UserProfile,
 } from "@/services/userService";
@@ -19,7 +27,6 @@ export default function ProfileScreen() {
   // Form fields
   const [displayName, setDisplayName] = useState("");
   const [profileImage, setProfileImage] = useState("");
-  const [phone, setPhone] = useState("");
   const [bio, setBio] = useState("");
 
   useEffect(() => {
@@ -43,7 +50,6 @@ export default function ProfileScreen() {
           setProfile(userProfile);
           setDisplayName(userProfile.displayName || "");
           setProfileImage(userProfile.profileImage || "");
-          setPhone(userProfile.phone || "");
           setBio(userProfile.bio || "");
         }
       } catch (error) {
@@ -77,7 +83,6 @@ export default function ProfileScreen() {
       await createOrUpdateUserProfile(user.uid, user.email, {
         displayName,
         profileImage,
-        phone,
         bio,
       });
       await loadProfile();
@@ -94,7 +99,6 @@ export default function ProfileScreen() {
   const handleCancel = () => {
     setDisplayName(profile?.displayName || "");
     setProfileImage(profile?.profileImage || "");
-    setPhone(profile?.phone || "");
     setBio(profile?.bio || "");
     setIsEditing(false);
   };
@@ -157,23 +161,6 @@ export default function ProfileScreen() {
         <Text className="p-3 bg-gray-100 rounded-lg text-base text-gray-600">
           {user?.email}
         </Text>
-      </View>
-
-      {/* Phone */}
-      <View className="mb-4">
-        <Text className="text-lg font-bold mb-2">📱 Phone Number</Text>
-        {isEditing ? (
-          <TextInput
-            value={phone}
-            onChangeText={setPhone}
-            placeholder="Enter phone number"
-            className="border border-gray-300 p-3 rounded-lg text-base"
-          />
-        ) : (
-          <Text className="p-3 bg-gray-100 rounded-lg text-base">
-            {profile?.phone || "Not set"}
-          </Text>
-        )}
       </View>
 
       {/* Bio */}

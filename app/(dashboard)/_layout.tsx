@@ -62,6 +62,32 @@ const DashboardLayout = () => {
           }}
         />
         <Tabs.Screen
+          name="favourites"
+          options={{
+            title: "Favourites",
+            tabBarIcon: (data) => (
+              <MaterialIcons
+                name="favorite"
+                size={data.size}
+                color={data.color}
+              />
+            ),
+          }}
+        />
+        <Tabs.Screen
+          name="Planner"
+          options={{
+            title: "Planner",
+            tabBarIcon: (data) => (
+              <MaterialIcons
+                name="event-note"
+                size={data.size}
+                color={data.color}
+              />
+            ),
+          }}
+        />
+        <Tabs.Screen
           name="profile"
           options={{
             title: "Profile",
@@ -81,32 +107,6 @@ const DashboardLayout = () => {
             tabBarIcon: (data) => (
               <MaterialIcons
                 name="settings"
-                size={data.size}
-                color={data.color}
-              />
-            ),
-          }}
-        />
-        <Tabs.Screen
-          name="favourites"
-          options={{
-            title: "Favourites",
-            tabBarIcon: (data) => (
-              <MaterialIcons
-                name="favorite"
-                size={data.size}
-                color={data.color}
-              />
-            ),
-          }}
-        />
-        <Tabs.Screen
-          name="Planner"
-          options={{
-            title: "Planner",
-            tabBarIcon: (data) => (
-              <MaterialIcons
-                name="check-circle"
                 size={data.size}
                 color={data.color}
               />
