@@ -70,15 +70,8 @@ Cookify/
 
 ---
 
-## 📸 Screenshots
-
-*(Add screenshots or UI previews of your app here)*
-
----
-
 ## 💡 Future Improvements
 
-* Add user authentication
 * Integrate API for nutrition details
 * Enable recipe sharing and ratings
 
